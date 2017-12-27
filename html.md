@@ -31,7 +31,7 @@
 * td : 표의 행
 * thead : 표의 제목영역(<table> 하위, <tr> 상위에 위치) 
 * tbody : 표의 본문 영역(<thead>와 같은 위치에 존재)
-* th : 제목 셀(<td> 대신 사용)
+* th : 제목 셀(td 대신 사용)
 * colspan : 좌우로 셀 병합
 * rowspan : 상하로 셀 병합
 

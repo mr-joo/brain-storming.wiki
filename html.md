@@ -16,7 +16,7 @@
 - 태그 안에는 내용뿐만 아니라 다른 태그도 들어갈 수 있다. 단, 태그는 연 순서로 닫아야 함
 - 닫는 태그가 없는 태그 : <br>, <img>, <meta>, <link>, <input>, <hr>
 - 태그의 속성은 <태그속성 = 값>의 형태로 사용하며, 태그마다 여러 속성을 부여할 수 있다.
-  link type="text/css" href="my_style.css" -> link 태그에 type.href 라는 속성을 사용하였고, 각각의 속성은 link가 무엇인지
+  <link type="text/css" href="my_style.css"> -> link 태그에 type.href 라는 속성을 사용하였고, 각각의 속성은 link가 무엇인지
                                                 파일 위치가 어디인지를 정의
 - head 태그는 브라우저 화면에 보이는 것들이 주로 들어간다.
 - br : 줄바꿈
@@ -42,8 +42,8 @@
   * ol : 번호를 메겨 순서가 있는 목록을 만듦
 
 - form : 전체 양식을 의미하며, 화면에 보이지 않는 추상적인 태그, 사용자가 양식을 입력하기 위한 태그는 <input> 등을 사용
-                  실제로 백엔드 코드와 함께 <form>을 사용하기 위해서는 다음 속성들이 사용된다.
-                  name: 폼의 이름 / action: 폼 데이터가 전송되는 백엔드 url / method: 폼 전송 방식 (GET / POST)               
+         실제로 백엔드 코드와 함께 <form>을 사용하기 위해서는 다음 속성들이 사용된다.
+         name: 폼의 이름 / action: 폼 데이터가 전송되는 백엔드 url / method: 폼 전송 방식 (GET / POST)               
   * text: 일반 문자
   * password: 비밀번호
   * button: 버튼

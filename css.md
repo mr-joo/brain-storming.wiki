@@ -91,6 +91,6 @@ CSS는 어떤 태그들에게 스타일 효과를 주는 언어이기 때문에 
   좌표를 지정 해주기 위해서는 left, right, top, bottom 속성과 함께 사용
 
 <css 파일 분리>
-css를 별도의 파일로 저장 후 html 문서 내에서 불러올 수 있음
-<link rel="stylesheet" href="경로.css" type="text/css">
-css 파일 별도 저장 시, 문서 맨 앞에 @charset"utf-8"; 입력
+- css를 별도의 파일로 저장 후 html 문서 내에서 불러올 수 있음
+  <link rel="stylesheet" href="경로.css" type="text/css">
+- css 파일 별도 저장 시, 문서 맨 앞에 @charset"utf-8"; 입력

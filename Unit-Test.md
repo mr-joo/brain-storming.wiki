@@ -5,14 +5,14 @@
 단위 테스트 도구로써 Composite Pattern이 적용되어 Test Case들을 Test Suite으로 묶어서 실행할 수 있다.
 어노테이션과 테스트 결과 확인을 도와주는 assert메소드를 이용한다.
 
-* 어노테이션<br>
-@Test : 메소드 위에 선언되면 이 메소드는 테스트 대상 메소드임을 의미합니다.
-@Before, @After : 해당 테스트 클래스 안에 메소드들이 테스트 되기 전과 후에 각각 실행되게 지정
-@BeforeClass, @AfterClass : static 메소드 앞에만 가능, 해당 테스트 클래스에서 딱 한 번씩만 수행되도록 지정
-@Ignore : 비활성화
+* 어노테이션
+  * @Test : 메소드 위에 선언되면 이 메소드는 테스트 대상 메소드임을 의미합니다.
+  * @Before, @After : 해당 테스트 클래스 안에 메소드들이 테스트 되기 전과 후에 각각 실행되게 지정
+  * @BeforeClass, @AfterClass : static 메소드 앞에만 가능, 해당 테스트 클래스에서 딱 한 번씩만 수행되도록 지정
+  * @Ignore : 비활성화
 
 * assert
-assertEquals(expected value 지정해서 값 비교), assertTrue(boolean 형태), assertThat(비교할 내용, is()) 등
+  * assertEquals(expected value 지정해서 값 비교), assertTrue(boolean 형태), assertThat(비교할 내용, is()) 등
 
 ### Test Double(테스트 대역)
 * Dummy : 가장 간단한 형태, 객체 전달에만 사용되고 실제로 이용하지 않을 경우 사용(객체 선언만 하고 구현하지 않음)

@@ -38,12 +38,12 @@
 - 라이브러리 URI(Unique Resourse Identifier)
   - 태그 라이브러리를 나타내는 식별자
   - taglib 지시자에 URI 값을 사용
-  - taglib 지시자에 있는 <uri>는 위치가 아니라 그냥 이름
+  - taglib 지시자에 있는 "< uri >"는 위치가 아니라 그냥 이름
   - 컨테이너는 이 값으로 여러 TLD 파일 중 정확한 것으로 찾아가고, JSP 안에 사용한 태그 이름과 실행될 자바 코드를 매핑함
 - 커스텀 태그 핸들러
   - doTag(), setUser() 메소드를 구현
   - doTag() : 실제 작업하는 메소드
   - setUser() : 속성값을 받는 메소드
-- <rtexprevalue>
+- "< rtexprevalue >"
   - 속성값이 런타임 실행 시 실행(평가)할 것인지, 변환 시 실행(평가)할 것인지 결정
   - false이거나 정의되어 있지 않으면 속성값으로 문자열만 사용 가능

@@ -1,0 +1,49 @@
+### JSTL(JSP Standard Tag Library)
+- EL과 표준 액션태그로 처리하기 힘든 부분을 보완
+- <c:out> 태그
+  - XML 엔티티가 있는 그대로 보여져야 할 때, c:out의 escapeXml 속성을 사용(속성값을 true로 설정)
+  - default 속성을 제공하기 때문에 null을 처리하는 경우에도, 개발자가 원하는 값을 출력 가능
+- <c:forEach>
+  - 배열과 컬렉션 데이터를 루프로 돌리는 작업을 간단히 처리할 수 있음
+  - <c:forEach var="movie" item="${movieList}"> ${movie} </c:forEach>
+  - 컬렉션에 있는 값을 "var"라고 정의한 속성 변수에 하나씩 자동으로 매핑
+  - <c:forEach> 안에 <c:forEach> 사용 가능
+- <c:if>
+  - 조건문
+- <c:choose> / <c:when> / <c:otherwise>
+  - switch문과 달리 중간에 빠져 나가지 못함
+  - <c:choose> <c:when> ... </c:when> ... <c:otherwise> ... </c:otherwise> </c:choose>
+  - <c:when> 중 어느 하나에도 해당하지 않을 때 <c:otherwise> 실행됨(반드시 있어야 하는건 아님)
+- <c:set>
+  - 맵에 값을 하나 더 추가하거나, request 생존범위에 속성을 하나 추가할 경우 사용
+  - 변수(var) : 속성으로 설정할 변수 / 대상(target) : 빈 프로퍼티나 맵 값을 설정
+  - var와 target을 동시에 사용할 수 없음
+  - value가 null이면 var에 있는 속성은 제거됨
+  - target은 빈이나 맵의 속성명이 아니라 속성 객체가 들어가야 함(빈이나 맵의 id 쓰면 안됨)
+- <c:remove>
+  - 속성을 제거하기 위해 사용
+- <c:import>
+  - 컨테이너 외부에 있는 자원도 포함할 수 있음
+- <c:param>
+  - <c:import>와 동일한 일을 수행 가능
+- <c:url>
+  - 하이퍼링크에 관련된 작업은 다 할 수 있음
+  - URL 재작성을 하지만 URL 인코딩은 하지 않음(URL 인코딩 : 불안전 문자/예약 문자 등을 다른 문자로 바꾸는 것)
+  - <c:url> 몸체에 <c:param>을 사용하면 URL 재작성과 URL 인코딩도 됨
+
+### 커스텀 태그
+- 태그 이름과 문법
+  - 태그 이름은 TLD에 정의되어 있음
+  - TLD에는 태그에 관한 모든 정의가 나와 있음(TLD : 커스텀 태그를 사용하기 위한 API)
+- 라이브러리 URI(Unique Resourse Identifier)
+  - 태그 라이브러리를 나타내는 식별자
+  - taglib 지시자에 URI 값을 사용
+  - taglib 지시자에 있는 <uri>는 위치가 아니라 그냥 이름
+  - 컨테이너는 이 값으로 여러 TLD 파일 중 정확한 것으로 찾아가고, JSP 안에 사용한 태그 이름과 실행될 자바 코드를 매핑함
+- 커스텀 태그 핸들러
+  - doTag(), setUser() 메소드를 구현
+  - doTag() : 실제 작업하는 메소드
+  - setUser() : 속성값을 받는 메소드
+- <rtexprevalue>
+  - 속성값이 런타임 실행 시 실행(평가)할 것인지, 변환 시 실행(평가)할 것인지 결정
+  - false이거나 정의되어 있지 않으면 속성값으로 문자열만 사용 가능

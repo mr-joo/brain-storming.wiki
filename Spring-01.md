@@ -7,7 +7,9 @@
 ### Maven 설치
 
 ### DI 실습
-- 변수 선언 후 getter(), setter()
+- src/main/java에 클래스 생성 > 변수 선언 후 getter(), setter()
+- xml에 작성한 bean의 property/value를 set 메소드를 이용해 가져오기 때문에 setter 꼭 사용해야 함
+- src/main/java에 테스트 클래스 생성 get
 
 ### AOP
 - 로그를 찍거나 트랜젝션 관리 시, 한 번만 세팅해도 여러 메소드에서 쓸 수 있도록 도와줌

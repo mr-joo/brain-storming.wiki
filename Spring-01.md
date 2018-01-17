@@ -18,3 +18,18 @@
 - jdbc
 - 스키마 추가 > 컬럼 작성
 - 테이블 추가 > 데이터 입력
+
+### AOP
+- 관심사 = 처리(Advice)
+  - Before
+  - After
+  - AfterReturn
+  - Around = Before + After + 예외처리
+  - AfterThrowing > 예외처리까지 한 번에 하고 싶을 때 사용
+
+- Aspect
+  - Ponint cut : 특정 메서드에 연결 *get(..)
+  - Join Point : 실제 메서드에 연결된 위치
+    - Person getName getAge...
+
+- autowire

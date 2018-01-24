@@ -5,9 +5,32 @@
   - POJO(Plain Old Java Object) : 객체지향 원리에 따라 만들어진 자바 언어의 기본에 충실하게 비즈니스 로직을 구현하는 방식
 - 설정 : 메이븐을 사용한다면 pom.xml에 mybatis dependency를 추가
 - sqlSessionFactory : 모든 mybatis 애플리케이션은 이 인스턴스를 사용하며, SqlSessionFactoryBuilder를 사용해 만든다. sqlSessionFactory 인스턴스를 빌드할 때 설정을 위해 클래스패스 자원 사용하는 것을 추천하지만 mybatis는 Resources라는 유틸성 클래스를 가지고 있어 클래스패스와 다른 위치에서 자원 로드하는 것을 좀 더 쉽게 해준다.
+
+String resource = "org/mybatis/example/mybatis-config.xml";<br>
+InputStream inputStream = Resources.getResourceAsStream(resource);<br>
+SqlSessionFactory sqlSessionFactory = new SqlSessionFactoryBuilder().build(inputStream);
+
+- XML 설정 파일에서 핵심이 되는 설정은 트랜잭션을 제어하기 위한 TransactionManager와 데이터베이스 Connection 인스턴스를 가져오기 위한 DagtSource를 포함
 - sqlSession
   - 데이터베이스에 대해 SQL 명령어를 실행하기 위해 필요한 모든 메소드를 가지고 있어 직접 SQL 구문을 실행할 수 있음
-  - 더 좋은 방법 : SQL 구문의 파라미터와 리턴값을 설명하는 인터페이스를 사용해 문자열 처리 오류나 타입 캐스팅 오류 없이 안전하고 깔끔하게 실행 할 수 있음 
+
+SqlSession session = sqlSessionFactory.openSession();<br>
+try {<br>
+Blog blog = session.selectOne("org.mybatis.example.BlogMapper.selectBlog", 101);<br>
+} finally {<br>
+  session.close();<br>
+}
+
+  - 더 좋은 방법 : SQL 구문의 파라미터와 리턴값을 설명하는 인터페이스를 사용해 문자열 처리 오류나 타입 캐스팅 오류 없이 안전하고 깔끔하게 실행 할 수 있음
+
+SqlSession session = sqlSessionFactory.openSession();<br>
+try {<br>
+  BlogMapper mapper = session.getMapper(BlogMapper.class);<br>
+  Blog blog = mapper.selectBlog(101);<br>
+} finally {<br>
+  session.close();<br>
+}
+
   - 네임스페이스 : 인터페이스 바인딩을 가능하게 함. 선택사항이었으나 패키지 경로를 포함한 전체 이름을 가진 구문을 구분하기 위해 필수로 사용
 - 스코프와 생명주기
   - SqlSessionFactoryBuilder : 생성 후 유지할 필요 없음
